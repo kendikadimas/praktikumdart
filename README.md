@@ -1,73 +1,56 @@
-Proyek KopiKu (Aplikasi Kasir CLI Dart)
-Proyek ini adalah aplikasi Command-Line Interface (CLI) sederhana yang disimulasikan untuk sistem kasir kedai kopi "KopiKu". Aplikasi ini ditulis dalam bahasa Dart dan mendemonstrasikan konsep-konsep dasar pemrograman.
+# Program KopiKu (Aplikasi Kasir CLI Dart)
 
-☕ Tentang Program
+Program ini adalah aplikasi **Command-Line Interface (CLI)** sederhana yang disimulasikan untuk sistem kasir kedai kopi **"KopiKu"**.  
+Aplikasi ini ditulis dalam bahasa **Dart** dan mendemonstrasikan konsep-konsep dasar pemrograman.
+
+---
+
+## Tentang Program
+
 Aplikasi ini berfungsi sebagai mesin kasir sederhana. Program akan:
 
-Menyapa pelanggan dan meminta input nama.
+- Menyapa pelanggan dan meminta input nama.  
+- Membuat objek `Customer` untuk melacak pesanan dan poin.  
+- Menampilkan menu kopi beserta harganya secara berulang dalam loop.  
+- Mengizinkan pelanggan memilih item hingga memilih **"Selesai & Bayar"**.  
+- Menghitung total belanja dan menambahkan poin untuk setiap item yang dibeli.  
+- Mencetak struk, menerapkan **diskon 10%** jika total belanja di atas Rp50.000.  
+- Menyimulasikan proses pembayaran menggunakan **async-await**.  
+- Menampilkan informasi akhir pelanggan (termasuk total poin) dan ucapan terima kasih.
 
-Membuat objek Customer untuk melacak pesanan dan poin.
+---
 
-Menampilkan menu kopi beserta harganya secara berulang dalam loop.
+## Alur Program
 
-Mengizinkan pelanggan memilih item hingga mereka memilih "Selesai & Bayar".
+Logika utama program berada di `bin/kopiku.dart`.
 
-Menghitung total belanja dan menambahkan poin untuk setiap item yang dibeli.
+1. **Mulai** → Program dimulai dengan fungsi `main()` dan mencetak sapaan.  
+2. **Input Nama** → Pengguna diminta memasukkan nama menggunakan `stdin.readLineSync()`.  
+3. **Validasi Nama** → Jika nama kosong, program berhenti.  
+4. **Pembuatan Objek** → Program membuat objek `Customer` baru dari class yang diimpor.  
+5. **Loop Pemesanan**  
+   - Menampilkan menu dan meminta input pilihan (`'1'`, `'2'`, `'3'`, atau `'0'`).  
+   - Jika `'0'` → keluar dari loop.  
+   - Jika `'1'`, `'2'`, `'3'` → program menghitung harga dan menambah poin.  
+   - Jika input salah → ditangani dengan `try-catch`.  
+6. **Cetak Struk** → Program mencetak `"=== Struk Pembelian ==="`.  
+7. **Logika Diskon** → Diskon 10% jika total ≥ Rp50.000.  
+8. **Proses Pembayaran** → Menjalankan `await prosesPembayaran()`.  
+9. **Selesai** → Menampilkan informasi pelanggan dan ucapan terima kasih.
 
-Mencetak struk, menerapkan diskon 10% jika total belanja di atas Rp50000.
+---
 
-Menyimulasikan proses pembayaran menggunakan async-await.
+## Analisis Aspek Pemrograman
 
-Menampilkan informasi akhir pelanggan (termasuk total poin) dan ucapan terima kasih.
+### 1. Operasi Aritmatika
+Digunakan untuk menghitung harga, diskon, dan poin pelanggan.
 
-⚙️ Alur Program
-Logika utama program berada di bin/kopiku.dart.
-
-Mulai: Program dimulai dengan fungsi main() dan mencetak sapaan.
-
-Input Nama: Program meminta pengguna memasukkan nama pelanggan menggunakan stdin.readLineSync().
-
-Validasi Nama: Program memeriksa apakah nama yang dimasukkan kosong. Jika ya, program berhenti.
-
-Pembuatan Objek: Program membuat objek Customer baru dari kelas yang diimpor.
-
-Loop Pemesanan: Program masuk ke while (running) loop untuk menampilkan menu.
-
-Pengguna diminta memilih menu ('1', '2', '3', atau '0').
-
-Jika '0': running diatur ke false dan loop berhenti.
-
-Jika '1', '2', '3': Program masuk ke blok try.
-
-Memanggil hitungHarga() untuk mendapatkan harga.
-
-Harga ditambahkan ke total dan poin pelanggan ditambah.
-
-Jika input salah: hitungHarga() akan melempar Exception, yang akan ditangkap (catch (e)).
-
-Cetak Struk: Program mencetak "=== Struk Pembelian ===".
-
-Logika Diskon: Program menggunakan if (total >= 50000) untuk memeriksa diskon 10%.
-
-Proses Pembayaran: Program memanggil await prosesPembayaran().
-
-Selesai: Program menampilkan informasi akhir pelanggan.
-
-🔬 Analisis Aspek Pemrograman
-Berikut adalah pembedahan konsep-konsep pemrograman yang digunakan dalam proyek ini.
-
-1. Operasi Aritmatika
-Operasi aritmatika dasar digunakan untuk kalkulasi harga, diskon, dan poin.
-
-Perkalian (*): Digunakan untuk menghitung diskon.
-
-Dart
+**Perkalian (`*`) — Menghitung diskon**
 
 // bin/kopiku.dart
 double diskon = total * 0.1;
-Penjumlahan (+ / +=): Digunakan untuk mengakumulasi total belanja dan menambah poin pelanggan.
 
-Dart
+**Penjumlahan (+, +=) — Mengakumulasi total dan poin**
 
 // bin/kopiku.dart
 total += hitungHarga(pilih!);
@@ -76,20 +59,18 @@ total += hitungHarga(pilih!);
 void addPoints(int p) {
   points += p;
 }
-Pengurangan (- / -=): Digunakan untuk mengurangi total harga dengan diskon.
 
-Dart
+**Pengurangan (-, -=) — Mengurangi total dengan diskon**
 
 // bin/kopiku.dart
 total -= diskon;
-2. If Else, For, While
-Struktur kontrol ini mengatur alur program.
 
-If / Else: Digunakan untuk validasi input nama dan menentukan apakah pelanggan mendapat diskon.
+### 2. If Else, For, While
 
-Dart
+Struktur kontrol utama yang mengatur alur logika program.
 
-// bin/kopiku.dart (Logika Diskon)
+**If / Else (Logika Diskon)**
+// bin/kopiku.dart
 if (total >= 50000) {
   double diskon = total * 0.1;
   total -= diskon;
@@ -97,10 +78,8 @@ if (total >= 50000) {
 } else {
   print('Belum dapat diskon');
 }
-While: Digunakan sebagai loop utama program untuk terus menampilkan menu pemesanan.
 
-Dart
-
+**While (Loop Menu Pemesanan)**
 // bin/kopiku.dart
 bool running = true;
 while (running) {
@@ -111,16 +90,18 @@ while (running) {
     // ... proses pesanan ...
   }
 }
-For: Loop for tidak digunakan dalam logika inti aplikasi KopiKu ini.
 
-3. Fungsi
-Program ini memecah logikanya menjadi beberapa fungsi.
+### 3. Fungsi
 
-main: Titik masuk utama program (void main() async).
+Program memecah logika menjadi beberapa fungsi.
 
-Fungsi dengan switch: hitungHarga() adalah fungsi yang menerima String dan mengembalikan double. Fungsi ini menggunakan switch untuk menentukan harga berdasarkan kode menu.
+**Fungsi main() (entry point)**
 
-Dart
+void main() async {
+  // titik masuk program
+}
+
+**Fungsi dengan switch (hitungHarga)**
 
 // bin/kopiku.dart
 double hitungHarga(String kode) {
@@ -135,76 +116,46 @@ double hitungHarga(String kode) {
       throw Exception('Menu tidak tersedia');
   }
 }
-4. Import
-Kata kunci import digunakan untuk mengakses kode dari file atau pustaka lain.
 
-Dart
-
+**import**
 // bin/kopiku.dart
 
-// Mengimpor pustaka inti Dart untuk Asinkron (Future, Duration)
-import 'dart:async';
+import 'dart:async'; // Untuk Future dan Duration
+import 'dart:io';    // Untuk stdin dan stdout
+import 'package:kopiku/customer.dart'; // File lokal (Class Customer)
 
-// Mengimpor pustaka inti Dart untuk Input/Output (stdout, stdin)
-import 'dart:io';
-
-// Mengimpor file lokal (Class Customer) dari direktori lib
-import 'package:kopiku/customer.dart';
-5. Exception (Penanganan Kesalahan)
-Program ini menggunakan try-catch untuk menangani input menu yang tidak valid.
-
-throw: Di dalam hitungHarga(), jika kode menu tidak dikenal, program "melempar" sebuah Exception.
-
-try-catch: Di dalam loop while di main, pemanggilan hitungHarga() dibungkus dengan blok try. Jika Exception terjadi, blok catch akan menangkapnya dan mencetak pesan kesalahan.
-
-Dart
-
+### 5. Exception (Penanganan Kesalahan)
+Menangani input menu yang tidak valid dengan try-catch.
 // bin/kopiku.dart
 try {
   total += hitungHarga(pilih!);
   customer.addPoints(5);
   print('Ditambahkan ke pesanan!');
 } catch (e) {
-  // 'e' adalah objek Exception yang dilempar
   print('Kesalahan input: $e');
 }
-6. Async Await
-Konsep asynchronous programming digunakan untuk menyimulasikan proses pembayaran yang butuh waktu.
 
-async: Kata kunci async ditambahkan ke fungsi main dan prosesPembayaran.
-
-Future: Fungsi prosesPembayaran mengembalikan Future<void>, menandakan operasi yang akan selesai di masa depan.
-
-await: Digunakan untuk menjeda eksekusi dan menunggu Future selesai.
-
-await Future.delayed(...) digunakan untuk menyimulasikan jeda 2 detik.
-
-await prosesPembayaran() digunakan di main untuk menunggu simulasi pembayaran selesai.
-
-Dart
+### 6. Async & Await
+Digunakan untuk mensimulasikan proses pembayaran.
 
 // bin/kopiku.dart
 Future<void> prosesPembayaran() async {
   print('\nMemproses pembayaran...');
-  // Menunggu 2 detik
-  await Future.delayed(Duration(seconds: 2));
+  await Future.delayed(Duration(seconds: 2)); // Simulasi delay 2 detik
   print('Pembayaran berhasil!');
 }
-7. Class dan Object
-Program ini menggunakan Object-Oriented Programming (OOP) dasar.
 
-Class (lib/customer.dart): Ini adalah blueprint Customer. Ia mendefinisikan properti (name, points) dan metode (addPoints(), showInfo()).
-
-Dart
+### 7. Class & Object 
+Program menggunakan konsep Object-Oriented Programming (OOP).
+Class: Customer
 
 // lib/customer.dart
 class Customer {
   String name;
-  int points = 0; // Properti
+  int points = 0;
 
-  Customer(this.name); // Constructor
+  Customer(this.name);
 
-  // Metode
   void addPoints(int p) {
     points += p;
   }
@@ -213,15 +164,12 @@ class Customer {
     print('Pelanggan: $name | Poin: $points');
   }
 }
-Object (bin/kopiku.dart): Ini adalah instance atau wujud nyata dari Class. var customer = Customer(name); membuat objek Customer baru di memori.
 
-Dart
+Object: Membuat dan menggunakan instance
 
 // bin/kopiku.dart
-
-// Membuat Objek (Instance) dari Class Customer
 var customer = Customer(name);
 
-// Menggunakan Metode dari Objek
 customer.addPoints(5);
 customer.showInfo();
+
